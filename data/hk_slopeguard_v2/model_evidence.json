@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "label": "LiDAR terrain model PR AUC",
+      "value": "0.9140"
+    },
+    {
+      "label": "ROC AUC",
+      "value": "0.9505"
+    },
+    {
+      "label": "2023 黑雨 Top 10% 捕获",
+      "value": "54.55%"
+    },
+    {
+      "label": "STPU 风险等级上升",
+      "value": "77 个"
+    },
+    {
+      "label": "Top 10% impact risk population",
+      "value": "1,636,054 -> 2,577,234"
+    },
+    {
+      "label": "Road exposure 50/100/200m",
+      "value": "247.6 / 400.7 / 697.3 km"
+    },
+    {
+      "label": "Pedestrian exposure 50/100/200m",
+      "value": "175.1 / 377.5 / 907.4 km"
+    }
+  ]
+}

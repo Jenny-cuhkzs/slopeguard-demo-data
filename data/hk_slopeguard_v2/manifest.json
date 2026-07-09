@@ -1,0 +1,27 @@
+{
+  "area": "香港清水湾-西贡黑雨小样区",
+  "bbox": [
+    114.211384,
+    22.260978,
+    114.254094,
+    22.300698
+  ],
+  "event": "2023-09-07/08 香港黑雨事件",
+  "dataSources": [
+    "D:/1Hongkong landslide/outputs/04_lidar_features/lidar_features_grid50m.csv",
+    "D:/1Hongkong landslide/outputs/06_rainfall_features/rainfall_20230907_20230908_event_grid50m.csv",
+    "D:/1Hongkong landslide/outputs/07_exposure_features/exposure_features_grid50m.csv",
+    "D:/1Hongkong landslide/files-mentioned-by-the-user-hk/05_building, 06_transport, 08_landcover"
+  ],
+  "files": {
+    "studyArea": "study_area.geojson",
+    "riskCells": "risk_cells.geojson",
+    "riskPointsTop20": "risk_points_top20.geojson",
+    "rainfallEvent": "rainfall_event.json",
+    "exposureAssets": "exposure_assets.geojson",
+    "modelEvidence": "model_evidence.json",
+    "caseLibrary": "case_library.json",
+    "reportTemplates": "report_templates.json"
+  },
+  "disclaimer": "本数据为创新赛展示用小样区数据，基于香港研究成果和示范数据组织，不代表官方隐患点，不作为正式预警或工程诊断依据。"
+}

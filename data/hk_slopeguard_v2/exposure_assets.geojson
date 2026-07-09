@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.231765,
+          22.279485
+        ]
+      },
+      "properties": {
+        "id": "A-SG001",
+        "type": "综合暴露对象",
+        "population": 82183,
+        "buildings": 1037,
+        "roadKm": 23.74,
+        "pedestrianKm": 48.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.235639,
+          22.261422
+        ]
+      },
+      "properties": {
+        "id": "A-SG002",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.232251,
+          22.279484
+        ]
+      },
+      "properties": {
+        "id": "A-SG003",
+        "type": "综合暴露对象",
+        "population": 82183,
+        "buildings": 1037,
+        "roadKm": 23.74,
+        "pedestrianKm": 48.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.231765,
+          22.279033
+        ]
+      },
+      "properties": {
+        "id": "A-SG004",
+        "type": "综合暴露对象",
+        "population": 82183,
+        "buildings": 1037,
+        "roadKm": 23.74,
+        "pedestrianKm": 48.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.23225,
+          22.279033
+        ]
+      },
+      "properties": {
+        "id": "A-SG005",
+        "type": "综合暴露对象",
+        "population": 82183,
+        "buildings": 1037,
+        "roadKm": 23.74,
+        "pedestrianKm": 48.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.231758,
+          22.261423
+        ]
+      },
+      "properties": {
+        "id": "A-SG006",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.229333,
+          22.261424
+        ]
+      },
+      "properties": {
+        "id": "A-SG007",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.229818,
+          22.261424
+        ]
+      },
+      "properties": {
+        "id": "A-SG008",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.230303,
+          22.261424
+        ]
+      },
+      "properties": {
+        "id": "A-SG009",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.230788,
+          22.261424
+        ]
+      },
+      "properties": {
+        "id": "A-SG010",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.22982,
+          22.267745
+        ]
+      },
+      "properties": {
+        "id": "A-SG011",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.230305,
+          22.267745
+        ]
+      },
+      "properties": {
+        "id": "A-SG012",
+        "type": "综合暴露对象",
+        "population": 54572,
+        "buildings": 379,
+        "roadKm": 17.81,
+        "pedestrianKm": 44.33
+      }
+    }
+  ]
+}

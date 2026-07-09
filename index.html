@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="坡安云 SlopeGuard AI：滑坡泥石流灾前风险专题服务 Web Demo。">
+  <title>坡安云 SlopeGuard AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">香港真实验证样区 · 创新赛路演 Demo</p>
+        <h1>坡安云 SlopeGuard AI</h1>
+        <p class="subtitle">滑坡泥石流灾前风险专题服务</p>
+        <p class="positioning">面向强降雨、台风和道路切坡场景，提供滑坡风险识别、暴露影响评估、巡查清单和应急研判报告的一体化专题服务。</p>
+      </div>
+      <div class="hero-actions">
+        <button id="autoDemoBtn" type="button">一键演示全流程</button>
+        <button id="exportReportBtn" type="button">导出报告</button>
+      </div>
+    </header>
+
+    <section class="workflow" aria-label="演示流程">
+      <button class="flow-step" data-step="load" type="button">1 加载香港样区数据</button>
+      <button class="flow-step" data-step="compute" type="button">2 运行风险计算</button>
+      <button class="flow-step" data-step="layer" type="button">3 查看风险图层</button>
+      <button class="flow-step" data-step="explain" type="button">4 AI 解释当前点位</button>
+      <button class="flow-step" data-step="report" type="button">5 输出巡查和研判报告</button>
+    </section>
+
+    <div class="demo-boundary">
+      当前版本为创新赛展示 Demo。香港样区用于技术验证，点位不是官方隐患点；平台输出为风险研判和巡查优先级，不替代官方预警、工程勘察和现场处置决策。
+    </div>
+
+    <main class="workspace" id="main">
+      <aside class="left-panel">
+        <section class="panel">
+          <div class="panel-title"><span>数据状态</span><strong id="dataMode">香港真实验证样区</strong></div>
+          <div class="status-list" id="dataStatusCards"></div>
+          <div class="primary-actions">
+            <button id="loadDataBtn" type="button">加载香港样区数据</button>
+            <button id="runRiskBtn" type="button">运行风险计算</button>
+          </div>
+          <p class="status-note" id="statusText">等待加载香港清水湾-西贡黑雨小样区数据。</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><span>当前风险等级</span><strong>risk status</strong></div>
+          <div class="metric-grid">
+            <div class="metric danger"><span>红色点位</span><strong id="redCount">0</strong></div>
+            <div class="metric warn"><span>橙色点位</span><strong id="orangeCount">0</strong></div>
+            <div class="metric"><span>最高 24h 降雨</span><strong id="rainMax">0 mm</strong></div>
+            <div class="metric"><span>道路暴露</span><strong id="roadExposure">0 km</strong></div>
+          </div>
+        </section>
+
+        <section class="panel risk-panel">
+          <div class="panel-title"><span>Top 风险点</span><strong>priority list</strong></div>
+          <div class="risk-list" id="riskList"></div>
+        </section>
+      </aside>
+
+      <section class="center-stage">
+        <div class="map-toolbar">
+          <div class="tabs" role="tablist" aria-label="风险图层">
+            <button class="tab is-active" data-layer="S_static" type="button">静态易发性</button>
+            <button class="tab" data-layer="H_trigger" type="button">降雨触发危险度</button>
+            <button class="tab" data-layer="E_exposure" type="button">承灾体暴露</button>
+            <button class="tab" data-layer="IR_impact" type="button">综合影响风险</button>
+            <button class="tab" data-layer="governance" type="button">治理优先区</button>
+          </div>
+          <div class="legend">
+            <span><i class="dot red"></i>红色</span>
+            <span><i class="dot orange"></i>橙色</span>
+            <span><i class="dot yellow"></i>黄色</span>
+            <span><i class="dot blue"></i>蓝色</span>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="terrain" id="terrainMap" aria-label="香港清水湾-西贡黑雨小样区风险图">
+            <svg class="terrain-svg" viewBox="0 0 1000 620" role="img" aria-label="香港黑雨风险样区">
+              <defs>
+                <linearGradient id="terrainFill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#eef6f2"/>
+                  <stop offset="0.6" stop-color="#d5e2d8"/>
+                  <stop offset="1" stop-color="#ead8b7"/>
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#18211f" flood-opacity="0.16"/>
+                </filter>
+              </defs>
+              <rect width="1000" height="620" fill="url(#terrainFill)"/>
+              <text x="34" y="52" class="map-label">香港清水湾-西贡黑雨小样区 · LiDAR + 降雨 + 暴露</text>
+              <path d="M-20 510 C115 460 220 498 330 424 C446 346 520 388 630 292 C728 205 848 214 1030 108" class="ridge ridge-a"/>
+              <path d="M-20 438 C112 382 230 426 344 342 C462 254 532 302 646 216 C744 142 858 156 1030 58" class="ridge"/>
+              <path d="M70 628 C140 510 256 482 356 392 C462 296 520 230 614 192 C724 148 826 112 978 36" class="ridge thin"/>
+              <path d="M-20 228 C132 198 212 250 316 228 C432 204 504 158 620 148 C736 136 814 190 1020 180" class="contour"/>
+              <path d="M-20 314 C124 262 210 322 320 294 C430 264 516 216 628 206 C748 198 828 254 1020 234" class="contour"/>
+              <path d="M-20 396 C126 338 232 396 348 350 C456 306 548 278 646 282 C748 286 846 330 1020 312" class="contour"/>
+              <path d="M56 560 L240 474 L420 404 L576 300 L776 216 L964 134" class="road primary"/>
+              <path d="M182 110 L238 236 L350 318 L456 435 L522 574" class="road secondary"/>
+              <path d="M616 570 L646 450 L712 340 L850 250" class="road secondary"/>
+              <g class="buildings">
+                <rect x="646" y="356" width="14" height="14"/>
+                <rect x="668" y="365" width="12" height="12"/>
+                <rect x="690" y="374" width="15" height="13"/>
+                <rect x="344" y="448" width="16" height="14"/>
+                <rect x="366" y="454" width="13" height="13"/>
+                <rect x="386" y="462" width="14" height="14"/>
+                <rect x="744" y="168" width="14" height="14"/>
+                <rect x="766" y="174" width="12" height="12"/>
+              </g>
+            </svg>
+            <div id="cellMarkers"></div>
+            <div id="riskMarkers"></div>
+            <div class="layer-caption" id="layerCaption">加载数据后显示四层风险图层。</div>
+          </div>
+        </div>
+
+        <section class="panel selected-point">
+          <div class="panel-title"><span>当前点位四层分数</span><strong id="currentLayerName">静态易发性</strong></div>
+          <div id="pointDetail"></div>
+        </section>
+      </section>
+
+      <aside class="right-panel">
+        <section class="panel ai-panel">
+          <div class="panel-title"><span>知识库增强 AI 风险助手</span><strong>grounded</strong></div>
+          <div class="ai-actions">
+            <button id="explainBtn" type="button">AI 解释当前点位</button>
+            <button id="patrolBtn" type="button">生成巡查清单</button>
+            <button id="reportBtn" type="button">生成 24 小时研判报告</button>
+          </div>
+          <div class="ai-output" id="aiOutput">点击红色风险点后，可生成基于结构化数据的风险解释。</div>
+        </section>
+
+        <section class="panel report-panel">
+          <div class="panel-title"><span>巡查清单和研判报告</span><strong>output</strong></div>
+          <pre id="reportOutput">等待生成巡查清单或 24 小时研判报告。</pre>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="panel-title"><span>AI 问答助手</span><strong>有边界</strong></div>
+          <div class="quick-prompts" id="quickPrompts"></div>
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" type="text" placeholder="问：大模型是不是直接预测滑坡？" autocomplete="off">
+            <button type="submit">发送</button>
+          </form>
+        </section>
+      </aside>
+    </main>
+
+    <section class="foldouts" aria-label="支撑材料">
+      <details>
+        <summary>数据资源目录</summary>
+        <div class="foldout-grid" id="dataCatalog"></div>
+      </details>
+      <details>
+        <summary>香港研究证据</summary>
+        <div class="foldout-grid" id="evidenceList"></div>
+      </details>
+      <details>
+        <summary>历史灾害案例库与 NLP 抽取</summary>
+        <div class="case-layout">
+          <div class="foldout-grid" id="caseList"></div>
+          <div class="extract-box" id="caseExtract">点击案例卡片的“AI 抽取案例要素”。</div>
+        </div>
+      </details>
+      <details>
+        <summary>数据真实性声明</summary>
+        <p class="disclaimer-text">本 Demo 使用香港研究成果和小样区示范数据展示技术闭环；生产部署需接入主管部门授权 LiDAR/DTM、边坡台账、雨量站、雷达外推、预报、巡查工单和现场核查结果。平台输出为风险研判和巡查优先级，不替代官方预警、工程勘察和现场处置决策。</p>
+      </details>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
